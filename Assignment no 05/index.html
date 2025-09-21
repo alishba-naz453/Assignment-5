@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In & Sign Up</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #6a11cb, #2575fc);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0;
+    }
+    .container {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      width: 320px;
+      text-align: center;
+    }
+    h2 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+    .input-group {
+      margin-bottom: 15px;
+      text-align: left;
+    }
+    label {
+      font-size: 14px;
+      display: block;
+      margin-bottom: 5px;
+      color: #444;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      outline: none;
+    }
+    input:focus {
+      border-color: #2575fc;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #2575fc;
+      border: none;
+      border-radius: 8px;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #6a11cb;
+    }
+    p {
+      margin-top: 10px;
+    }
+    a {
+      color: #2575fc;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    /* Hide inactive form */
+    .form-box {
+      display: none;
+    }
+    .form-box.active {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Sign In Form -->
+    <div id="signinBox" class="form-box active">
+      <h2>Sign In</h2>
+      <form id="signinForm">
+        <div class="input-group">
+          <label>Email</label>
+          <input type="email" id="signinEmail" placeholder="Enter your email">
+        </div>
+        <div class="input-group">
+          <label>Password</label>
+          <input type="password" id="signinPassword" placeholder="Enter your password">
+        </div>
+        <button type="submit">Sign In</button>
+        <p>Don’t have an account? 
+          <a id="showSignup">Sign Up</a>
+        </p>
+      </form>
+    </div>
+
+    <!-- Sign Up Form -->
+    <div id="signupBox" class="form-box">
+      <h2>Sign Up</h2>
+      <form id="signupForm">
+        <div class="input-group">
+          <label>Full Name</label>
+          <input type="text" id="name" placeholder="Enter your name">
+        </div>
+        <div class="input-group">
+          <label>Email</label>
+          <input type="email" id="email" placeholder="Enter your email">
+        </div>
+        <div class="input-group">
+          <label>Password</label>
+          <input type="password" id="password" placeholder="Create a password">
+        </div>
+        <div class="input-group">
+          <label>Confirm Password</label>
+          <input type="password" id="confirmPassword" placeholder="Confirm your password">
+        </div>
+        <button type="submit">Sign Up</button>
+        <p>Already have an account? 
+          <a id="showSignin">Sign In</a>
+        </p>
+      </form>
+    </div>
+
+  </div>
+
+  <script>
+    // Toggle between Sign In & Sign Up
+    const signinBox = document.getElementById("signinBox");
+    const signupBox = document.getElementById("signupBox");
+    const showSignup = document.getElementById("showSignup");
+    const showSignin = document.getElementById("showSignin");
+
+    showSignup.addEventListener("click", function () {
+      signinBox.classList.remove("active");
+      signupBox.classList.add("active");
+    });
+
+    showSignin.addEventListener("click", function () {
+      signupBox.classList.remove("active");
+      signinBox.classList.add("active");
+    });
+
+    // Sign Up Validation
+    document.getElementById("signupForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      let name = document.getElementById("name").value.trim();
+      let email = document.getElementById("email").value.trim();
+      let password = document.getElementById("password").value;
+      let confirmPassword = document.getElementById("confirmPassword").value;
+
+      if (name === "" || email === "" || password === "" || confirmPassword === "") {
+        alert("All fields are required!");
+        return;
+      }
+
+      if (!email.includes("@")) {
+        alert("Please enter a valid email!");
+        return;
+      }
+
+      if (password.length < 6) {
+        alert("Password must be at least 6 characters!");
+        return;
+      }
+
+      if (password !== confirmPassword) {
+        alert("Passwords do not match!");
+        return;
+      }
+
+      alert("Sign Up Successful! Please Sign In.");
+      signupBox.classList.remove("active");
+      signinBox.classList.add("active");
+    });
+
+    // Sign In Validation
+    document.getElementById("signinForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      let email = document.getElementById("signinEmail").value.trim();
+      let password = document.getElementById("signinPassword").value;
+
+      if (email === "" || password === "") {
+        alert("All fields are required!");
+        return;
+      }
+
+      if (!email.includes("@")) {
+        alert("Please enter a valid email!");
+        return;
+      }
+
+      alert("Sign In Successful!");
+    });
+  </script>
+</body>
+</html>
